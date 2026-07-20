@@ -1,0 +1,47 @@
+﻿project: vsl-sam-slr
+entity: null
+seed: 42
+data_root: ../processed_augmented/processed_augmented
+output_dir: ./work_dir/vsl
+num_class: 472
+target_frames: 100
+val_fraction: 0.15
+batch_size: 32
+num_workers: 2
+online_augmentation: false
+amp: true
+deterministic: true
+epochs: 80
+patience: 12
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0001
+scheduler:
+  factor: 0.5
+  patience: 4
+monitor: macro_f1
+presets:
+  bilstm_joint_76_s42:
+    model: bilstm
+    node_layout: full_76
+    stream: joint
+  stgcn_joint_76_s42:
+    model: stgcn
+    node_layout: full_76
+    stream: joint
+  stgcn_joint_62_s42:
+    model: stgcn
+    node_layout: reduced_62
+    stream: joint
+  stgcn_bone_62_s42:
+    model: stgcn
+    node_layout: reduced_62
+    stream: bone
+  smoke_test:
+    model: stgcn
+    node_layout: reduced_62
+    stream: joint
+    epochs: 1
+    batch_size: 2
+    max_batches: 2
