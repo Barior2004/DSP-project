@@ -5,7 +5,7 @@ import numpy as np
 import torch
 
 from feeders.vsl_feeder import bone_stream, normalize_clip, robust_clip_scale, uniform_resample
-from graph.vsl_76 import Graph, REDUCED_REMOVED
+from graph.vsl_76 import BONE_PAIRS, Graph, REDUCED_REMOVED
 from model.bilstm_vsl import Model as BiLSTM
 from model.stgcn_vsl import Model as STGCN
 
